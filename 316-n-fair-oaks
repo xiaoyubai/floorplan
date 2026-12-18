@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>316 N Fair Oaks Ave, Sunnyvale — Interactive 3-Story Floor Plan</title>
+  <meta name="description" content="Interactive 3-story schematic floor plan for 316 N Fair Oaks Ave, Sunnyvale, CA 94085 (Arques Place End-Unit · 4 Bed · 3.5 Bath · 1,781 sq ft · 2-Car Garage)." />
+  <meta property="og:title" content="316 N Fair Oaks Ave, Sunnyvale — 3-Story Floor Plan" />
+  <meta property="og:description" content="Arques Place End-Unit Townhome · 4 Bed · 3.5 Bath · 1,781 sq ft + 2-Car Garage · Interactive Floor Plan" />
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --fg: #0f172a;
+      --muted: #64748b;
+      --primary: #1d4ed8;
+      --primary-fg: #ffffff;
+      --window: #0284c7;
+      --party: #dc2626;
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --radius: 12px;
+    }
+    [data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111827;
+      --surface-alt: #0f172a;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --fg: #f1f5f9;
+      --muted: #94a3b8;
+      --primary: #3b82f6;
+      --primary-fg: #ffffff;
+      --window: #38bdf8;
+      --party: #f87171;
+      --shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", Roboto, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 20px 16px 40px;
+    }
+
+    /* Header */
+    .header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 16px;
+    }
+    .title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+    .title-row h1 {
+      margin: 0;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: -0.015em;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 2px 10px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .badge-accent {
+      background: rgba(29, 78, 216, 0.08);
+      border-color: rgba(29, 78, 216, 0.25);
+      color: var(--primary);
+    }
+    .subtitle {
+      margin: 6px 0 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      appearance: none;
+      border: 1px solid var(--border-strong);
+      background: var(--surface);
+      color: var(--fg);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 500;
+      padding: 7px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: var(--primary-fg);
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: var(--primary-fg);
+    }
+
+    /* Segmented control */
+    .seg {
+      display: inline-flex;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 3px;
+      gap: 2px;
+      overflow-x: auto;
+      max-width: 100%;
+    }
+    .seg button {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.15s ease;
+    }
+    .seg button:hover { color: var(--fg); }
+    .seg button.active {
+      background: var(--primary);
+      color: var(--primary-fg);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.12);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px 14px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .toggles {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .toggles label {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      user-select: none;
+    }
+    .toggles input[type="checkbox"] {
+      accent-color: var(--primary);
+      width: 15px;
+      height: 15px;
+      cursor: pointer;
+    }
+
+    /* KPI Strip */
+    .kpis {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label { font-size: 12px; color: var(--muted); }
+    .kpi-value { font-size: 16px; font-weight: 700; margin-top: 2px; font-variant-numeric: tabular-nums; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Main Workspace Grid */
+    .workspace {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 310px;
+      gap: 16px;
+      align-items: start;
+    }
+    .plans-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .plans-grid.single {
+      grid-template-columns: minmax(0, 560px);
+      justify-content: center;
+    }
+
+    /* Floor Card */
+    .floor-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .floor-card-head {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--surface-alt);
+    }
+    .floor-card-title { font-size: 14px; font-weight: 700; }
+    .floor-card-sub { font-size: 12px; color: var(--muted); margin-top: 1px; }
+    .floor-card-body {
+      padding: 10px 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex: 1;
+    }
+    .floor-card-body svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    /* Inspector Panel */
+    .inspector {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 16px;
+    }
+    .insp-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 12px;
+    }
+    .insp-head h2 { margin: 0; font-size: 14px; font-weight: 700; }
+    .insp-room-name { font-size: 15px; font-weight: 700; color: var(--fg); }
+    .insp-room-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+    .insp-list {
+      margin: 10px 0 0;
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--fg);
+    }
+    .insp-list li { margin-bottom: 6px; }
+    .legend {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .legend-title { font-weight: 700; color: var(--fg); margin-bottom: 8px; }
+    .legend-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+    }
+    .swatch {
+      display: inline-block;
+      width: 22px;
+      height: 6px;
+      border-radius: 2px;
+      flex-shrink: 0;
+    }
+    .disclaimer {
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 12px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    /* SVG Architectural Styles */
+    .fp-wall-ext { stroke: var(--fg); stroke-width: 5.5; stroke-linecap: square; fill: none; }
+    .fp-wall-party { stroke: var(--fg); stroke-width: 7; stroke-linecap: square; fill: none; }
+    .fp-wall-int { stroke: var(--fg); stroke-width: 2.3; stroke-linecap: square; fill: none; }
+    .fp-window { stroke: var(--window); stroke-width: 5.5; fill: none; }
+    .fp-window-core { stroke: var(--surface); stroke-width: 1.8; fill: none; }
+    .fp-door-arc { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3,2.5; fill: none; }
+    .fp-door-leaf { stroke: var(--fg); stroke-width: 2; fill: none; }
+    .fp-furn { stroke: var(--muted); stroke-width: 1.1; fill: var(--surface); fill-opacity: 0.72; }
+    .fp-furn-dark { stroke: var(--muted); stroke-width: 1.2; fill: var(--muted); fill-opacity: 0.16; }
+    .fp-room { cursor: pointer; transition: fill-opacity 0.15s ease; }
+    .fp-room:hover { fill-opacity: 0.34; }
+    .fp-room-selected { fill-opacity: 0.42 !important; stroke: var(--primary) !important; stroke-width: 2.5 !important; }
+    .fp-label { fill: var(--fg); font-size: 12px; font-weight: 700; text-anchor: middle; pointer-events: none; }
+    .fp-sublabel { fill: var(--muted); font-size: 12px; text-anchor: middle; pointer-events: none; }
+    .fp-dim { fill: var(--muted); font-size: 12px; text-anchor: middle; pointer-events: none; }
+    .fp-tag { fill: var(--muted); font-size: 12px; font-weight: 600; text-anchor: middle; pointer-events: none; }
+    .fp-stair-line { stroke: var(--muted); stroke-width: 1.1; }
+    .fp-light-glow { fill: var(--window); fill-opacity: 0.11; stroke: var(--window); stroke-width: 1.4; stroke-dasharray: 5,4; }
+    .fp-party-hatch { fill: var(--party); fill-opacity: 0.11; stroke: var(--party); stroke-width: 1.4; stroke-dasharray: 4,3; }
+
+    /* Responsive */
+    @media (max-width: 1120px) {
+      .workspace { grid-template-columns: 1fr; }
+      .inspector { position: static; }
+    }
+    @media (max-width: 820px) {
+      .kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .plans-grid { grid-template-columns: 1fr; }
+      .title-row h1 { font-size: 18px; }
+    }
+
+    /* Print / PDF */
+    @media print {
+      @page { size: landscape; margin: 10mm; }
+      body { background: #ffffff !important; color: #0f172a !important; }
+      .no-print { display: none !important; }
+      .container { max-width: 100%; padding: 0; }
+      .workspace { display: block; }
+      .plans-grid { grid-template-columns: repeat(3, 1fr) !important; gap: 10px; }
+      .inspector { display: none !important; }
+      .floor-card, .kpi, .disclaimer { box-shadow: none !important; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <h1>316 N Fair Oaks Ave, Sunnyvale, CA 94085</h1>
+          <span class="badge badge-accent" id="badgeUnit">Arques Place · End-Unit 边户</span>
+          <span class="badge">MLS #ML82065040</span>
+        </div>
+        <p class="subtitle" id="headerSubtitle">
+          4 Bed · 3.5 Bath · 1,781 sq ft Living Area + 2-Car Garage · 3 Stories · Built 2015 by SummerHill Homes
+        </p>
+      </div>
+      <div class="actions no-print">
+        <div class="seg" role="group" aria-label="Language">
+          <button data-lang="bi" class="lang-btn active">双语</button>
+          <button data-lang="en" class="lang-btn">EN</button>
+          <button data-lang="zh" class="lang-btn">中文</button>
+        </div>
+        <button id="btnTheme" class="btn">深色图纸</button>
+        <button id="btnPng" class="btn btn-primary">导出高清 PNG</button>
+        <button id="btnSvg" class="btn">导出 SVG</button>
+        <button id="btnPrint" class="btn">打印 / PDF</button>
+      </div>
+    </header>
+
+    <!-- Controls Bar -->
+    <section class="controls no-print">
+      <div class="seg" role="tablist" aria-label="Floor View" id="viewTabs">
+        <button data-view="all" class="view-tab active">All 3 Floors · 三层全景</button>
+        <button data-view="f1" class="view-tab">1F · Ground 地面层</button>
+        <button data-view="f2" class="view-tab">2F · Main 主生活层</button>
+        <button data-view="f3" class="view-tab">3F · Upper 卧室层</button>
+      </div>
+      <div class="toggles">
+        <label><input id="toggleFurn" type="checkbox" checked /><span id="lblFurn">家具与洁具 / Furniture</span></label>
+        <label><input id="toggleDims" type="checkbox" checked /><span id="lblDims">估算尺寸 / Est. Dimensions</span></label>
+        <label><input id="toggleLight" type="checkbox" checked /><span id="lblLight">采光与邻墙 / Daylight &amp; Party Wall</span></label>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpis" id="kpiStrip"></section>
+
+    <!-- Main Content -->
+    <div class="workspace">
+      <div id="plansContainer" class="plans-grid"></div>
+      <aside class="inspector">
+        <div class="insp-head">
+          <h2 id="inspHeading">房间详情 / Room Details</h2>
+          <span id="inspBadge" class="badge">2F</span>
+        </div>
+        <div id="inspectorBody"></div>
+        <div class="legend" id="legendBox"></div>
+      </aside>
+    </div>
+
+    <!-- Disclaimer -->
+    <footer class="disclaimer" id="disclaimerText"></footer>
+  </div>
+
+  <script>
+    const S = 12;
+    const fx = x => +(x * S).toFixed(1);
+    const fy = y => +(y * S).toFixed(1);
+
+    const UI_TEXT = {
+      bi: {
+        badgeUnit: 'Arques Place · End-Unit 边户',
+        subtitle: '4 Bed · 3.5 Bath · 1,781 sq ft 居住面积 + 2-Car 车库 · 3 层联排 (2015 SummerHill Homes)',
+        themeLight: '浅色图纸',
+        themeDark: '深色图纸',
+        btnPng: '导出高清 PNG',
+        btnSvg: '导出 SVG',
+        btnPrint: '打印 / PDF',
+        tabs: { all: 'All 3 Floors · 三层全景', f1: '1F 地面层', f2: '2F 主生活层', f3: '3F 卧室层' },
+        lblFurn: '家具与洁具 / Furniture',
+        lblDims: '估算尺寸 / Dimensions',
+        lblLight: '采光与邻墙 / Daylight',
+        inspHeading: '房间详情 / Room Details',
+        zoomBtn: '放大 Zoom',
+        rearLabel: '▲ 后侧车道 / 车库面 (Rear Alley & Garage)',
+        frontLabel: '▼ 前院入口 / 社区步道面 (Front Entry & Walkway)',
+        leftLight: '左侧边户采光外墙 (End-Unit Daylight)',
+        rightParty: '右侧邻户共用墙 (Shared Party Wall)',
+        kpis: [
+          ['总居住面积 · Living Area', '1,781 sq ft', '1F ~290 · 2F ~750 · 3F ~741'],
+          ['户型配置 · Layout', '4 Bed · 3.5 Bath', '1F 独立套房 · 3F 主卧 + J&J 双次卧'],
+          ['车位与户外 · Parking & Outdoor', '2-Car Garage', '并排双车库 + 2F 凹式阳台 + 1F 前院'],
+          ['采光结构 · Exposure', 'End-Unit 三面采光', '左侧独立外墙开窗 · 右侧单面邻墙']
+        ],
+        legendTitle: '图例说明 / Legend',
+        legendItems: [
+          ['window', '窗户 / 玻璃阳台门 (Windows & Glass Door)'],
+          ['wall', '建筑外墙与室内隔墙 (Exterior & Interior Walls)'],
+          ['party', '右侧邻户共用墙，无窗 (Shared Party Wall)'],
+          ['dash', '户外空间 / 结构参考轮廓 (Outdoor / Structural)']
+        ],
+        disclaimer: '免责声明 / Disclaimer：本户型图为基于公开房源信息及实景影像绘制的示意平面图，仅供直观了解空间动线与房间布局参考。各房间尺寸与分层面积系依据官方登记 1,781 sq ft 总居住面积推算的近似值，并非激光实测尺寸；实际尺寸与细节请以实地看房及官方披露文件为准。Approximate schematic floor plan for illustrative purposes only. Dimensions and square footage are estimates and not guaranteed; buyer to verify.'
+      },
+      en: {
+        badgeUnit: 'Arques Place · End-Unit',
+        subtitle: '4 Bed · 3.5 Bath · 1,781 sq ft Living Area + 2-Car Garage · 3 Stories · Built 2015 by SummerHill Homes',
+        themeLight: 'Light Mode',
+        themeDark: 'Blueprint Dark',
+        btnPng: 'Download PNG',
+        btnSvg: 'Export SVG',
+        btnPrint: 'Print / PDF',
+        tabs: { all: 'All 3 Floors', f1: '1F Ground Level', f2: '2F Main Living', f3: '3F Upper Level' },
+        lblFurn: 'Furniture & Fixtures',
+        lblDims: 'Est. Dimensions',
+        lblLight: 'Daylight & Party Wall',
+        inspHeading: 'Room Details',
+        zoomBtn: 'Zoom',
+        rearLabel: '▲ Rear Alley & Garage Facade',
+        frontLabel: '▼ Front Entry & Courtyard Facade',
+        leftLight: 'End-Unit Side Exterior Wall (Daylight)',
+        rightParty: 'Shared Party Wall (No Windows)',
+        kpis: [
+          ['Listed Living Area', '1,781 sq ft', '1F ~290 · 2F ~750 · 3F ~741'],
+          ['Bedrooms & Baths', '4 Bed · 3.5 Bath', '1F Private Suite · 3F Primary + J&J Beds'],
+          ['Parking & Outdoor', '2-Car Garage', 'Side-by-Side Garage + Balcony + Patio'],
+          ['Building Position', 'End-Unit Townhome', '3-Sided Natural Light · 1 Shared Wall']
+        ],
+        legendTitle: 'Legend',
+        legendItems: [
+          ['window', 'Windows & Glass Balcony Door'],
+          ['wall', 'Exterior & Interior Walls'],
+          ['party', 'Shared Party Wall (Right Side)'],
+          ['dash', 'Outdoor Patio / Covered Balcony']
+        ],
+        disclaimer: 'Disclaimer: Approximate schematic floor plan created for visual reference only. Room dimensions and floor-by-floor areas are estimated from the listed 1,781 sq ft living area and listing photography; exact measurements are not guaranteed. Buyer to verify all details in person and via official disclosures.'
+      },
+      zh: {
+        badgeUnit: 'Arques Place · 边户 End-Unit',
+        subtitle: '4 卧 · 3.5 卫 · 1,781 sq ft 居住面积 + 并排双车库 · 3 层联排 (2015 年 SummerHill Homes)',
+        themeLight: '浅色图纸',
+        themeDark: '深色图纸',
+        btnPng: '导出高清 PNG',
+        btnSvg: '导出 SVG',
+        btnPrint: '打印 / PDF',
+        tabs: { all: '三层全景对比', f1: '1F 地面层', f2: '2F 主生活层', f3: '3F 卧室层' },
+        lblFurn: '家具与洁具',
+        lblDims: '估算尺寸',
+        lblLight: '三面采光与邻墙',
+        inspHeading: '房间详情',
+        zoomBtn: '放大',
+        rearLabel: '▲ 后侧车道 / 双车库入口',
+        frontLabel: '▼ 前院入户 / 社区步道面',
+        leftLight: '左侧边户独立外墙（多窗采光）',
+        rightParty: '右侧邻户共用墙（无窗）',
+        kpis: [
+          ['官方居住面积', '1,781 sq ft', '1F ~290 · 2F ~750 · 3F ~741'],
+          ['房型布局', '4 卧 · 3.5 卫', '1F 独立套房 · 3F 主卧 + 干湿分离次卧'],
+          ['车库与户外', '并排双车库', '连体 2 车库 + 2F 凹式阳台 + 1F 前院'],
+          ['采光结构', '三面采光边户', '左侧边户大窗采光 · 仅右侧单面邻墙']
+        ],
+        legendTitle: '图例说明',
+        legendItems: [
+          ['window', '明窗与全玻璃阳台门'],
+          ['wall', '建筑外墙与室内隔墙'],
+          ['party', '右侧邻户共用墙（无窗）'],
+          ['dash', '户外前院 / 带顶凹式阳台']
+        ],
+        disclaimer: '免责声明：本户型图依据公开房源实景照片与建筑外观几何绘制，仅供直观了解空间动线与房间分布参考。各房间尺寸与分层面积系依据官方登记 1,781 sq ft 居住面积推算的近似值，非激光实测尺寸，实际面积与细节请以实地看房及官方披露报告为准。'
+      }
+    };
+
+    const ROOM_DATA = {
+      'f1-garage': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '并排双车库 · 2-Car Attached Garage', en: '2-Car Attached Garage', zh: '并排双车位连体车库' },
+        dim: '~19.5\' × 20\'', area: '~390 sq ft (Garage)',
+        notes: {
+          bi: ['后入式并排双车库，面向小区后侧车道，停车宽敞。', 'Side-by-side 2-car garage with direct interior entry to the ground-floor foyer.'],
+          en: ['Side-by-side 2-car attached garage accessed from the rear drive aisle.', 'Direct interior access to the ground-floor entry foyer and staircase.'],
+          zh: ['后入式并排双车库，出入方便，不计入 1,781 sq ft 居住面积。', '室内直通 1F 入户门厅及楼梯，雨天归家无需淋雨。']
+        }
+      },
+      'f1-bath3': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '1F 独立全卫 · Full Bath 3', en: 'Ground-Floor Full Bath 3', zh: '1F 独立全卫 (Full Bath 3)' },
+        dim: '~7.5\' × 8\'', area: '~60 sq ft',
+        notes: {
+          bi: ['卧室 4 专属套卫，配单台盆深色洗手台、马桶及玻璃推拉门步入式淋浴间。', 'En-suite full bathroom with single-sink vanity and glass-enclosed walk-in shower.'],
+          en: ['Private en-suite full bath serving Bedroom 4.', 'Features dark cabinetry single-sink vanity, toilet, and sliding-glass walk-in shower.'],
+          zh: ['紧邻 1F 卧室 4 的私密独立全卫。', '配备深色烤漆单台盆洗手台、马桶及玻璃推拉门步入式淋浴间。']
+        }
+      },
+      'f1-closet4': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '卧室 4 衣橱 · Closet', en: 'Bedroom 4 Closet', zh: '卧室 4 衣橱' },
+        dim: '~4\' × 8\'', area: '~32 sq ft',
+        notes: {
+          bi: ['配备定制 Elfa 收纳系统，最大化 1F 套房储物能力。', 'Outfitted with custom Elfa closet organizers.'],
+          en: ['Dedicated closet off Bedroom 4 outfitted with custom Elfa organizers.'],
+          zh: ['位于 1F 卧室 4 内侧，配定制 Elfa 收纳架，空间利用率高。']
+        }
+      },
+      'f1-bed4': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '1F 独立套房 · Bedroom 4 / Office', en: 'Ground-Floor Bedroom 4 Suite', zh: '1F 独立套房 / 家庭办公室' },
+        dim: '~11.5\' × 12\'', area: '~138 sq ft',
+        notes: {
+          bi: ['一楼独立私密套房（带独立全卫），朝向前院大窗采光充足。', 'Ideal for guests, multigenerational living, or a quiet private home office.'],
+          en: ['Private ground-floor bedroom with full en-suite bath and front patio view.', 'Flexible layout ideal for guests, in-laws, or a dedicated home office.'],
+          zh: ['一楼独立私密卧室配全卫，大横窗面向前院绿植，安静不受楼上干扰。', '非常适合作为父母房、客房或独立 WFH 办公室。']
+        }
+      },
+      'f1-foyer': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '入户门厅 · Entry Foyer', en: 'Entry Foyer', zh: '入户门厅' },
+        dim: '~8.5\' × 11\'', area: '~85 sq ft',
+        notes: {
+          bi: ['前院独立入户门配大面积侧窗采光，动线分别通往 1F 套房、车库与 2F 楼梯。', 'Welcoming entry with full sidelight window connecting Bedroom 4, garage, and stairs.'],
+          en: ['Front entry door with tall sidelight window for natural entryway light.', 'Connects ground-floor suite, interior garage door, and staircase to main level.'],
+          zh: ['前院独立入户主门右侧带大型采光侧窗，自然光直入玄关。', '动线清晰分离：左入 1F 套房，直行上 2F 或通往车库。']
+        }
+      },
+      'f1-stairs': {
+        floor: { bi: '1F 地面层', en: '1F Ground', zh: '1F 地面层' },
+        name: { bi: '楼梯核 · Stairs Up to 2F', en: 'Staircase Up to 2F', zh: '楼梯核心筒（上 2F）' },
+        dim: '~6.2\' × 9.5\'', area: 'Vertical Core',
+        notes: {
+          bi: ['紧贴右侧共用墙布置，最大化保留左侧边户采光面给客餐厨与卧室。', 'Positioned along the shared party wall to preserve exterior windows for living spaces.'],
+          en: ['Stacked along the shared right party wall to keep all exterior walls open for living spaces.'],
+          zh: ['紧贴右侧共用墙布置，把最宝贵的左侧采光外墙全部留给客厅与卧室。']
+        }
+      },
+      'f1-patio': {
+        floor: { bi: '1F 户外', en: '1F Outdoor', zh: '1F 户外' },
+        name: { bi: '前院石砖庭院 · Front Paver Patio', en: 'Front Paver Patio', zh: '前院石砖庭院' },
+        dim: '~12.5\' × 6\'', area: '~75 sq ft (Outdoor)',
+        notes: {
+          bi: ['低矮灰泥矮墙围合的私密前院，铺设石砖，适合放置双人休闲桌椅。', 'Private paver courtyard framed by a stucco pony wall with 3-zone AC unit tucked neatly on the side.'],
+          en: ['Enclosed front paver patio with low stucco privacy wall—room for bistro seating.', '3-zone AC condenser tucked cleanly to the far left corner.'],
+          zh: ['灰泥矮墙围合的石砖前院，可摆户外咖啡桌椅；三区独立空调外机隐藏于最左侧。']
+        }
+      },
+      'f2-kitchen': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '现代中岛厨房 · Gourmet Kitchen', en: 'Gourmet Kitchen', zh: '现代中岛厨房' },
+        dim: '~13\' × 13.5\'', area: '~175 sq ft',
+        notes: {
+          bi: ['L 型定制深色橱柜 + 石英石大中岛（可坐吧台椅）+ 燃气灶/嵌入式双烤/不锈钢家电。', 'Large center island, gas cooktop, built-in wall oven/microwave, stainless appliances, and bright sink window.'],
+          en: ['L-shaped custom dark cabinetry with spacious quartz center island and bar seating.', 'Equipped with gas cooktop, stainless hood, built-in microwave/oven, dishwasher, and bright sink window.'],
+          zh: ['L 型定制深色橱柜配宽敞石英石中岛与吧台座位，上方三盏玻璃吊灯。', '配燃气灶、不锈钢油烟机、嵌入式微波炉/烤箱、洗碗机及大面积水槽明窗。']
+        }
+      },
+      'f2-laundry': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '独立明窗洗衣房 · Laundry Room', en: 'Dedicated Laundry Room', zh: '独立明窗洗衣房' },
+        dim: '~7\' × 7\'', area: '~49 sq ft',
+        notes: {
+          bi: ['主生活层独立房间（带关门与独立采光窗），可并排摆放全尺寸洗烘机及上部吊柜。', 'Full enclosed laundry room on the main level with natural light window and upper cabinetry.'],
+          en: ['Dedicated walk-in laundry room off the kitchen alcove with exterior window and overhead cabinets.', 'Accommodates full-size side-by-side washer and dryer.'],
+          zh: ['位于 2F 右后侧独立关门房间，配自然采光窗与深色吊柜，可并排摆放全尺寸洗烘机。']
+        }
+      },
+      'f2-closet': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '过道储物间 · Pantry / Coat Closet', en: 'Hall Pantry / Storage Closet', zh: '过道储物 / 备餐柜' },
+        dim: '~2.5\' × 4\'', area: '~10 sq ft',
+        notes: {
+          bi: ['位于厨房右侧过道尽头，方便收纳日用品与清洁工具。', 'Convenient storage closet tucked at the end of the service alcove.'],
+          en: ['Built-in hall closet at the end of the kitchen service alcove for pantry overflow or coats.'],
+          zh: ['位于厨房右侧独立过道尽头，便于收纳干货杂物或吸尘器等清洁用品。']
+        }
+      },
+      'f2-powder': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '客用半卫 · Powder Room (0.5 Bath)', en: 'Main-Level Powder Room', zh: '2F 客用半卫 (0.5 卫)' },
+        dim: '~6.5\' × 5.5\'', area: '~36 sq ft',
+        notes: {
+          bi: ['隐蔽于厨房侧过道内，不直对客餐厅，兼顾会客隐私与日常便利。', 'Discreetly tucked off the side alcove away from the main dining and living sightlines.'],
+          en: ['Convenient half bath with pedestal sink, tucked privately off the side hallway away from dining/living views.'],
+          zh: ['巧妙隐藏于厨房右侧过道内，不直对餐厅与客厅，隐私度极佳。']
+        }
+      },
+      'f2-dining': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '开放式餐厅 · Dining Area', en: 'Open Dining Area', zh: '开放式餐厅' },
+        dim: '~13.5\' × 9\'', area: '~121 sq ft',
+        notes: {
+          bi: ['无缝衔接客厅与中岛厨房，轻松摆放 6–8 人餐桌。', 'Flows seamlessly between kitchen island and living room, easily seating 6–8 guests.'],
+          en: ['Central open-concept dining space bridging the kitchen island and living room, comfortably seating 6–8.'],
+          zh: ['居中串联中岛厨房与大客厅，空间开阔通透，可轻松摆放 6–8 人餐桌。']
+        }
+      },
+      'f2-living': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '三面采光客厅 · Great / Living Room', en: 'Sun-Filled Living Room', zh: '边户阳光客厅' },
+        dim: '~15\' × 13.5\'', area: '~202 sq ft',
+        notes: {
+          bi: ['边户黄金空间：左侧超大 3 联观景窗 + 前侧 2 联阳台窗，全天明亮通透。', 'Upgraded built-in floating walnut media console & shelving; abundant dual-aspect natural light.'],
+          en: ['Bright end-unit living space featuring a wide 3-panel side window plus 2-panel balcony window.', 'Custom built-in walnut floating media console and display shelving along the accent wall.'],
+          zh: ['边户核心亮点：左侧超大 3 联明窗 + 前侧 2 联窗直望阳台，自然采光极其通透。', '右侧已升级定制胡桃木悬浮电视柜与多层展示架，收纳与美观兼备。']
+        }
+      },
+      'f2-nook': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '阳台玄关/采光角 · Front Nook', en: 'Sunlit Balcony Alcove', zh: '前右侧采光角 / 阳台入口' },
+        dim: '~8.5\' × 5.5\'', area: '~47 sq ft',
+        notes: {
+          bi: ['带独立前窗与全玻璃阳台门，可作阅读角、绿植角或小型办公位。', 'Bright alcove with front window and full-glass door stepping out to the covered balcony.'],
+          en: ['Light-filled alcove beside the media wall with front window and full-glass door to the covered balcony.', 'Works nicely as a reading corner, plant nook, or compact desk space.'],
+          zh: ['紧邻电视墙前侧的明亮转角，配独立前窗与全玻璃门直通凹式阳台，适合作为阅读或绿植角。']
+        }
+      },
+      'f2-balcony': {
+        floor: { bi: '2F 户外', en: '2F Outdoor', zh: '2F 户外' },
+        name: { bi: '带顶凹式阳台 · Covered Balcony', en: 'Covered Recessed Balcony', zh: '带顶凹式阳台' },
+        dim: '~11.5\' × 6\'', area: '~69 sq ft (Outdoor)',
+        notes: {
+          bi: ['遮阳避雨的私密户外露台，可摆放两张休闲躺椅，与客厅大窗相连。', 'Private shaded outdoor lounge accessible via glass door, with space for two lounge chairs.'],
+          en: ['Covered recessed loggia balcony accessed from the sunlit front alcove.', 'Room for two lounge chairs with pleasant treetop and courtyard views.'],
+          zh: ['有屋檐遮阳的凹式阳台，可放两把休闲躺椅，通过右侧全玻璃门进出，与客厅大窗相望。']
+        }
+      },
+      'f2-stairs': {
+        floor: { bi: '2F 主生活层', en: '2F Main', zh: '2F 主生活层' },
+        name: { bi: '2F 楼梯平台 · Staircase Landing', en: 'Main-Level Staircase', zh: '2F 楼梯平台' },
+        dim: '~6\' × 9.5\'', area: 'Vertical Core',
+        notes: {
+          bi: ['居中衔接 1F 门厅与 3F 卧室层，不切割客餐厨大通厅。', 'Central staircase tucked neatly between the powder room and media wall.'],
+          en: ['Central staircase neatly positioned behind the media wall, preserving the open-concept great room.'],
+          zh: ['巧妙藏于半卫与电视背景墙之间，完整保留客餐厨大通厅的方正与开阔感。']
+        }
+      },
+      'f3-primary': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '宽敞主卧 · Primary Bedroom', en: 'Primary Bedroom', zh: '3F 宽敞主卧室' },
+        dim: '~12.5\' × 14\'', area: '~175 sq ft',
+        notes: {
+          bi: ['轻松摆放 King 大床与休闲椅，后侧宽景双联大窗安静采光。', 'Spacious retreat with large rear window, accent wall, en-suite primary bath, and generous walk-in closet.'],
+          en: ['Quiet rear-facing primary retreat with large 2-panel window, room for a King bed plus lounge chair.', 'Direct access to the en-suite primary bath and double-door walk-in closet.'],
+          zh: ['位于 3F 后侧安静区域，宽幅 2 联大窗视野佳，可轻松放下 King 大床与休闲单椅。', '直通独立双台盆主卫与双开门步入式衣帽间。']
+        }
+      },
+      'f3-wic': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '主卧衣帽间 · Primary Walk-In Closet', en: 'Primary Walk-In Closet', zh: '主卧步入式衣帽间' },
+        dim: '~10.5\' × 4\'', area: '~42 sq ft',
+        notes: {
+          bi: ['双开门设计配定制 Elfa 收纳，位于主卧与次卧 3 之间，天然隔音缓冲。', 'Generous double-door walk-in closet with custom Elfa organizers, providing acoustic separation from Bedroom 3.'],
+          en: ['Generous walk-in closet with custom Elfa closet organizers.', 'Positioned between the Primary Bedroom and Bedroom 3 for added sound privacy.'],
+          zh: ['双开门宽敞步入式衣帽间，升级定制 Elfa 收纳系统；夹在主卧与次卧 3 之间，兼具极佳隔音效果。']
+        }
+      },
+      'f3-pbath': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '双台盆主卫 · Primary Bathroom', en: 'Primary En-Suite Bathroom', zh: '双台盆主卧套卫' },
+        dim: '~7.5\' × 11\'', area: '~82 sq ft',
+        notes: {
+          bi: ['双台盆宽大台面 + 带内置坐凳的玻璃步入式淋浴间 + 独立关门马桶间（双高窗采光）。', 'Dual vanities, walk-in glass shower with built-in bench, private water closet, and twin clerestory windows.'],
+          en: ['Double-sink vanity with dark cabinetry and expansive framed mirror.', 'Walk-in glass shower with built-in bench plus separate enclosed water closet, both lit by high clerestory windows.'],
+          zh: ['长条双台盆洗手台、带内置坐凳的玻璃步入式淋浴间、以及独立关门马桶间（Water Closet）。', '淋浴间与马桶间顶部各设高采光窗，兼顾隐私与明亮度。']
+        }
+      },
+      'f3-hall': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '3F 走廊与嵌入式亚麻柜 · Hall & Linen', en: 'Upper Hallway & Built-In Linen', zh: '3F 走廊与嵌入式亚麻柜' },
+        dim: '~3.5\' × 18\'', area: '~63 sq ft',
+        notes: {
+          bi: ['配上下双层深色嵌入式亚麻储物柜，高效收纳床品毛巾。', 'Central upper hallway with built-in upper and lower linen cabinetry.'],
+          en: ['Connects all three upper bedrooms and features built-in upper and lower dark-wood linen cabinetry.'],
+          zh: ['高效串联 3F 三间卧室，走廊拐角内置上下双层实木亚麻储物柜。']
+        }
+      },
+      'f3-stairs': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '3F 楼梯井 · Stairs Down', en: 'Upper Staircase Landing', zh: '3F 楼梯井' },
+        dim: '~6\' × 10\'', area: 'Vertical Core',
+        notes: {
+          bi: ['通往 2F 主生活层的楼梯出口，西侧配半高护栏墙增强空间通透感。', 'Half-wall balustrade keeps the upper hallway open and bright.'],
+          en: ['Staircase descending to the main living level with open half-wall balustrade.'],
+          zh: ['下通 2F 主生活层，走廊侧为半高护栏矮墙，空间不压抑。']
+        }
+      },
+      'f3-bed3': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '次卧 3 · Bedroom 3', en: 'Bedroom 3', zh: '3F 次卧 3' },
+        dim: '~10.5\' × 11\'', area: '~115 sq ft',
+        notes: {
+          bi: ['边户独立侧窗采光，带双推拉门衣橱，可同时从走廊与 Jack-and-Jill 卫浴直达。', 'End-unit side window, sliding closet, hallway entry, and direct access to the shared Jack-and-Jill bath.'],
+          en: ['Bright middle bedroom with end-unit side exterior window and double sliding closet.', 'Dual access from the upper hallway and directly into the Jack-and-Jill vanity.'],
+          zh: ['享有边户西侧明窗采光，内设双推拉门衣橱，卧室可直通 Jack-and-Jill 卫浴干区。']
+        }
+      },
+      'f3-jnj-vanity': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: 'J&J 共用卫浴 · 干区洗手台', en: 'Jack-and-Jill Bath · Vanity Area', zh: 'Jack-and-Jill 共用卫浴 · 干区' },
+        dim: '~8\' × 5.5\'', area: '~44 sq ft',
+        notes: {
+          bi: ['干湿分离设计：北连次卧 3、东连次卧 2，南侧独立门进入浴缸与马桶湿区，早晚使用互不干扰。', 'Dual-entry Jack-and-Jill vanity connecting Bedrooms 2 and 3, separated by a privacy door from the tub/toilet room.'],
+          en: ['Connects Bedrooms 2 and 3 via separate doors with a full vanity and large mirror.', 'Interior privacy door separates the vanity from the tub/shower and toilet room.'],
+          zh: ['经典干湿分离 Jack-and-Jill 设计，分别连通次卧 2 与次卧 3，洗漱与洗浴互不干扰。']
+        }
+      },
+      'f3-jnj-wet': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: 'J&J 共用卫浴 · 浴缸与马桶湿区', en: 'Jack-and-Jill Bath · Tub & Toilet', zh: 'Jack-and-Jill 共用卫浴 · 湿区明卫' },
+        dim: '~8\' × 7.5\'', area: '~60 sq ft',
+        notes: {
+          bi: ['标准浴缸淋浴一体槽，马桶上方配西侧独立明窗，通风干燥极佳。', 'Enclosed shower-over-tub and toilet room featuring an exterior side window for natural light and ventilation.'],
+          en: ['Private wet room with full shower-over-tub combo and toilet.', 'Benefits from an exterior end-unit window for natural daylight and airflow.'],
+          zh: ['独立关门湿区，配标准浴缸淋浴与马桶；得益于边户位置，自带侧外墙明窗，通风极佳。']
+        }
+      },
+      'f3-bed2': {
+        floor: { bi: '3F 卧室层', en: '3F Upper', zh: '3F 卧室层' },
+        name: { bi: '次卧 2 · Bedroom 2', en: 'Bedroom 2', zh: '3F 次卧 2' },
+        dim: '~12\' × 13\'', area: '~140 sq ft',
+        notes: {
+          bi: ['前立面标志性双高竖窗，空间宽裕可放床与书桌，带独立衣橱并直通 Jack-and-Jill 卫浴。', 'Bright front bedroom with twin tall windows, dedicated desk nook, closet, and direct Jack-and-Jill bath entry.'],
+          en: ['Spacious front bedroom highlighted by twin tall windows overlooking the neighborhood.', 'Includes built-in reach-in closet, study desk wall, hallway door, and direct Jack-and-Jill bath access.'],
+          zh: ['宽敞前向次卧，拥有前立面标志性并排双高窗，轻松容纳床铺与学习书桌，配独立衣橱并直连共用卫浴。']
+        }
+      }
+    };
+
+    const state = {
+      lang: 'bi',
+      theme: 'light',
+      view: 'all',
+      furn: true,
+      dims: true,
+      light: true,
+      selectedRoom: 'f2-living'
+    };
+
+    function line(x1, y1, x2, y2, cls = '') {
+      return `<line x1="${fx(x1)}" y1="${fy(y1)}" x2="${fx(x2)}" y2="${fy(y2)}" class="${cls}"/>`;
+    }
+    function win(x1, y1, x2, y2) {
+      return `${line(x1, y1, x2, y2, 'fp-window')}${line(x1, y1, x2, y2, 'fp-window-core')}`;
+    }
+    function txt(x, y, text, cls = 'fp-label') {
+      return `<text x="${fx(x)}" y="${fy(y)}" class="${cls}">${text}</text>`;
+    }
+    function door(hx, hy, cx, cy, ox, oy, sweep = 1) {
+      const r = Math.hypot(cx - hx, cy - hy) * S;
+      return `
+        <line x1="${fx(hx)}" y1="${fy(hy)}" x2="${fx(cx)}" y2="${fy(cy)}" stroke="var(--surface)" stroke-width="4.8"/>
+        <line x1="${fx(hx)}" y1="${fy(hy)}" x2="${fx(ox)}" y2="${fy(oy)}" class="fp-door-leaf"/>
+        <path d="M ${fx(cx)} ${fy(cy)} A ${r.toFixed(1)} ${r.toFixed(1)} 0 0 ${sweep} ${fx(ox)} ${fy(oy)}" class="fp-door-arc"/>
+      `;
+    }
+    function stairBlock(x, y, w, h, label) {
+      const midX = x + w / 2;
+      let treads = '';
+      const steps = 8;
+      for (let i = 1; i < steps; i++) {
+        const ty = y + 2 + (h - 2) * (i / steps);
+        treads += line(x + 0.2, ty, midX - 0.15, ty, 'fp-stair-line');
+        treads += line(midX + 0.15, ty, x + w - 0.2, ty, 'fp-stair-line');
+      }
+      return `${line(midX, y + 2, midX, y + h, 'fp-wall-int')}${treads}${txt(x + w / 2, y + 1.3, label, 'fp-sublabel')}`;
+    }
+    function lbl(bi, en, zh) {
+      return state.lang === 'en' ? en : state.lang === 'zh' ? zh : bi;
+    }
+
+    function commonEnvelopeChrome(showLight, floorNum) {
+      const t = UI_TEXT[state.lang];
+      const lightLayer = showLight ? `
+        <g>
+          <rect x="${fx(-2.4)}" y="${fy(0.5)}" width="${fx(1.8)}" height="${fy(41)}" rx="4" class="fp-light-glow"/>
+          <text x="${fx(-1.5)}" y="${fy(21)}" transform="rotate(-90 ${fx(-1.5)} ${fy(21)})" fill="var(--window)" font-size="12" font-weight="600" text-anchor="middle">${t.leftLight}</text>
+          <rect x="${fx(20.6)}" y="${fy(0.5)}" width="${fx(1.8)}" height="${fy(41)}" rx="4" class="fp-party-hatch"/>
+          <text x="${fx(21.5)}" y="${fy(21)}" transform="rotate(90 ${fx(21.5)} ${fy(21)})" fill="var(--party)" font-size="12" font-weight="600" text-anchor="middle">${t.rightParty}</text>
+        </g>
+      ` : '';
+      const frontLabelY = floorNum === 1 ? 49.4 : 44.2;
+      return `${lightLayer}<text x="${fx(10)}" y="${fy(-1.1)}" class="fp-tag">${t.rearLabel}</text><text x="${fx(10)}" y="${fy(frontLabelY)}" class="fp-tag">${t.frontLabel}</text>`;
+    }
+
+    function buildFloor1SVG(opts) {
+      const rooms = `
+        <rect data-room="f1-patio" x="${fx(0)}" y="${fy(41)}" width="${fx(12.5)}" height="${fy(6.5)}" fill="#22c55e" fill-opacity="0.14" stroke="var(--muted)" stroke-width="1.5" stroke-dasharray="5,3" class="fp-room"/>
+        <rect data-room="f1-garage" x="${fx(0)}" y="${fy(0)}" width="${fx(20)}" height="${fy(21)}" fill="#64748b" fill-opacity="0.14" class="fp-room"/>
+        <rect data-room="f1-closet4" x="${fx(0)}" y="${fy(21)}" width="${fx(4)}" height="${fy(8)}" fill="#a855f7" fill-opacity="0.13" class="fp-room"/>
+        <rect data-room="f1-bath3" x="${fx(4)}" y="${fy(21)}" width="${fx(7.5)}" height="${fy(8)}" fill="#06b6d4" fill-opacity="0.17" class="fp-room"/>
+        <rect data-room="f1-bed4" x="${fx(0)}" y="${fy(29)}" width="${fx(11.5)}" height="${fy(12)}" fill="#3b82f6" fill-opacity="0.15" class="fp-room"/>
+        <rect data-room="f1-foyer" x="${fx(11.5)}" y="${fy(21)}" width="${fx(8.5)}" height="${fy(20)}" fill="#f59e0b" fill-opacity="0.12" class="fp-room"/>
+        <rect data-room="f1-stairs" x="${fx(13.8)}" y="${fy(22.5)}" width="${fx(6.2)}" height="${fy(9.5)}" fill="#94a3b8" fill-opacity="0.2" stroke="var(--muted)" stroke-dasharray="3,2" class="fp-room"/>
+      `;
+      const furn = opts.furn ? `
+        <g pointer-events="none">
+          <rect x="${fx(2.2)}" y="${fy(3.2)}" width="${fx(6.4)}" height="${fy(14.2)}" rx="10" class="fp-furn"/>
+          <rect x="${fx(11.2)}" y="${fy(3.2)}" width="${fx(6.4)}" height="${fy(14.2)}" rx="10" class="fp-furn"/>
+          <text x="${fx(5.4)}" y="${fy(10.8)}" class="fp-sublabel">Car 1</text>
+          <text x="${fx(14.4)}" y="${fy(10.8)}" class="fp-sublabel">Car 2</text>
+          <rect x="${fx(4.2)}" y="${fy(21.3)}" width="${fx(3.0)}" height="${fy(5.4)}" class="fp-furn-dark"/>
+          <circle cx="${fx(5.7)}" cy="${fy(24)}" r="2.2" fill="var(--muted)"/>
+          <ellipse cx="${fx(10.2)}" cy="${fy(22.8)}" rx="7" ry="10" class="fp-furn"/>
+          <rect x="${fx(9.4)}" y="${fy(24.6)}" width="${fx(2.0)}" height="${fy(4.0)}" class="fp-furn-dark"/>
+          <ellipse cx="${fx(10.4)}" cy="${fy(26.6)}" rx="5.5" ry="9" class="fp-furn"/>
+          <rect x="${fx(0.4)}" y="${fy(31.8)}" width="${fx(6.4)}" height="${fy(5.2)}" rx="3" class="fp-furn"/>
+          <rect x="${fx(0.4)}" y="${fy(31.8)}" width="${fx(1.3)}" height="${fy(5.2)}" class="fp-furn-dark"/>
+          <rect x="${fx(0.4)}" y="${fy(30.1)}" width="${fx(1.5)}" height="${fy(1.3)}" class="fp-furn"/>
+          <rect x="${fx(0.5)}" y="${fy(41.5)}" width="${fx(2.6)}" height="${fy(1.6)}" class="fp-furn-dark"/>
+          <text x="${fx(1.8)}" y="${fy(42.6)}" class="fp-sublabel">AC</text>
+          <circle cx="${fx(6.5)}" cy="${fy(44.6)}" r="10" class="fp-furn"/>
+          <circle cx="${fx(9.6)}" cy="${fy(44.6)}" r="10" class="fp-furn"/>
+          ${line(13.2, 42.5, 17.0, 42.5, 'fp-stair-line')}
+          ${line(13.2, 44.0, 17.0, 44.0, 'fp-stair-line')}
+          ${line(13.2, 45.5, 17.0, 45.5, 'fp-stair-line')}
+        </g>
+      ` : '';
+      const walls = `
+        ${line(0, 0, 20, 0, 'fp-wall-ext')}
+        ${line(0, 0, 0, 41, 'fp-wall-ext')}
+        ${line(0, 41, 20, 41, 'fp-wall-ext')}
+        ${line(20, 0, 20, 41, 'fp-wall-party')}
+        <line x1="${fx(2)}" y1="${fy(0)}" x2="${fx(18)}" y2="${fy(0)}" stroke="var(--surface)" stroke-width="6"/>
+        <line x1="${fx(2)}" y1="${fy(0)}" x2="${fx(18)}" y2="${fy(0)}" stroke="var(--muted)" stroke-width="2" stroke-dasharray="8,4"/>
+        ${line(0, 21, 20, 21, 'fp-wall-int')}
+        ${line(0, 29, 11.5, 29, 'fp-wall-int')}
+        ${line(4, 21, 4, 29, 'fp-wall-int')}
+        ${line(11.5, 21, 11.5, 41, 'fp-wall-int')}
+        ${line(13.8, 22.5, 13.8, 32, 'fp-wall-int')}
+        ${stairBlock(13.8, 22.5, 6.2, 9.5, 'UP ↑')}
+        ${win(2.5, 41, 8.8, 41)}
+        ${win(17.2, 41, 19.2, 41)}
+        ${door(13.8, 41, 16.6, 41, 13.8, 38.2, 1)}
+        ${door(11.5, 35.5, 11.5, 38.0, 9.0, 35.5, 1)}
+        ${door(8.6, 29, 6.2, 29, 8.6, 26.6, 0)}
+        ${door(1.0, 29, 3.2, 29, 1.0, 31.2, 0)}
+        ${door(11.6, 21, 13.6, 21, 11.6, 19.0, 0)}
+      `;
+      const labels = `
+        ${txt(10, 17.8, lbl('2-Car Garage · 双车库', '2-Car Garage', '并排双车库'))}
+        ${opts.dims ? txt(10, 19.6, '~19.5\' × 20\'', 'fp-dim') : ''}
+        ${txt(2, 25.4, lbl('衣橱', 'Closet', '衣橱'), 'fp-sublabel')}
+        ${txt(7.8, 25.0, lbl('Bath 3', 'Bath 3', '全卫 3'))}
+        ${opts.dims ? txt(7.8, 26.8, lbl('全卫', 'Full', '淋浴'), 'fp-dim') : ''}
+        ${txt(5.8, 35.0, lbl('Bedroom 4', 'Bedroom 4', '1F 卧室 4'))}
+        ${opts.dims ? txt(5.8, 36.8, '~11.5\' × 12\'', 'fp-dim') : ''}
+        ${txt(15.8, 36.2, lbl('Foyer 门厅', 'Foyer', '入户门厅'))}
+        ${opts.dims ? txt(15.8, 38.0, lbl('Entry ↓', 'Entry ↓', '入户门 ↓'), 'fp-dim') : ''}
+        ${txt(6.2, 46.8, lbl('Front Patio 前院', 'Front Patio', '石砖前院'))}
+      `;
+      return `<svg viewBox="-44 -34 328 636">${commonEnvelopeChrome(opts.light, 1)}${rooms}${furn}${walls}${labels}</svg>`;
+    }
+
+    function buildFloor2SVG(opts) {
+      const rooms = `
+        <rect data-room="f2-kitchen" x="${fx(0)}" y="${fy(0)}" width="${fx(13)}" height="${fy(13.5)}" fill="#f59e0b" fill-opacity="0.15" class="fp-room"/>
+        <rect data-room="f2-laundry" x="${fx(13)}" y="${fy(0)}" width="${fx(7)}" height="${fy(7)}" fill="#14b8a6" fill-opacity="0.16" class="fp-room"/>
+        <rect data-room="f2-closet" x="${fx(17.5)}" y="${fy(7)}" width="${fx(2.5)}" height="${fy(4)}" fill="#a855f7" fill-opacity="0.14" class="fp-room"/>
+        <rect data-room="f2-powder" x="${fx(13.5)}" y="${fy(11)}" width="${fx(6.5)}" height="${fy(5.5)}" fill="#06b6d4" fill-opacity="0.18" class="fp-room"/>
+        <rect data-room="f2-stairs" x="${fx(14)}" y="${fy(17)}" width="${fx(6)}" height="${fy(9.5)}" fill="#94a3b8" fill-opacity="0.2" class="fp-room"/>
+        <rect data-room="f2-dining" x="${fx(0)}" y="${fy(13.5)}" width="${fx(13.5)}" height="${fy(9)}" fill="#eab308" fill-opacity="0.12" class="fp-room"/>
+        <polygon data-room="f2-living" points="${fx(0)},${fy(22.5)} ${fx(14)},${fy(22.5)} ${fx(14)},${fy(26.5)} ${fx(20)},${fy(26.5)} ${fx(20)},${fy(36)} ${fx(0)},${fy(36)}" fill="#3b82f6" fill-opacity="0.13" class="fp-room"/>
+        <rect data-room="f2-nook" x="${fx(11.5)}" y="${fy(36)}" width="${fx(8.5)}" height="${fy(6)}" fill="#6366f1" fill-opacity="0.13" class="fp-room"/>
+        <rect data-room="f2-balcony" x="${fx(0)}" y="${fy(36)}" width="${fx(11.5)}" height="${fy(6)}" fill="#22c55e" fill-opacity="0.15" stroke="var(--muted)" stroke-dasharray="5,3" class="fp-room"/>
+      `;
+      const furn = opts.furn ? `
+        <g pointer-events="none">
+          <path d="M ${fx(0.2)} ${fy(0.2)} H ${fx(12.8)} V ${fy(2.4)} H ${fx(2.4)} V ${fy(13.3)} H ${fx(0.2)} Z" class="fp-furn-dark"/>
+          <rect x="${fx(4.5)}" y="${fy(0.4)}" width="${fx(2.8)}" height="${fy(1.6)}" class="fp-furn"/>
+          <rect x="${fx(0.4)}" y="${fy(3.2)}" width="${fx(1.8)}" height="${fy(2.8)}" class="fp-furn"/>
+          <rect x="${fx(10.0)}" y="${fy(0.3)}" width="${fx(2.7)}" height="${fy(2.3)}" class="fp-furn"/>
+          <text x="${fx(11.35)}" y="${fy(1.8)}" class="fp-sublabel">Ref</text>
+          <rect x="${fx(4.8)}" y="${fy(5.2)}" width="${fx(5.8)}" height="${fy(4.0)}" rx="2" class="fp-furn"/>
+          <circle cx="${fx(6.4)}" cy="${fy(10.1)}" r="7" class="fp-furn"/>
+          <circle cx="${fx(8.8)}" cy="${fy(10.1)}" r="7" class="fp-furn"/>
+          <rect x="${fx(13.6)}" y="${fy(0.4)}" width="${fx(2.6)}" height="${fy(2.5)}" class="fp-furn"/>
+          <rect x="${fx(16.6)}" y="${fy(0.4)}" width="${fx(2.6)}" height="${fy(2.5)}" class="fp-furn"/>
+          <text x="${fx(14.9)}" y="${fy(2.0)}" class="fp-sublabel">W</text>
+          <text x="${fx(17.9)}" y="${fy(2.0)}" class="fp-sublabel">D</text>
+          <ellipse cx="${fx(15.5)}" cy="${fy(15.5)}" rx="9" ry="7" class="fp-furn"/>
+          <ellipse cx="${fx(18.4)}" cy="${fy(15.0)}" rx="7" ry="10" class="fp-furn"/>
+          <rect x="${fx(4.5)}" y="${fy(15.2)}" width="${fx(5.8)}" height="${fy(3.4)}" rx="2" class="fp-furn"/>
+          <rect x="${fx(5.0)}" y="${fy(14.2)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(6.8)}" y="${fy(14.2)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(8.6)}" y="${fy(14.2)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(5.0)}" y="${fy(18.8)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(6.8)}" y="${fy(18.8)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(8.6)}" y="${fy(18.8)}" width="${fx(1.2)}" height="${fy(0.8)}" class="fp-furn"/>
+          <rect x="${fx(0.8)}" y="${fy(24.5)}" width="${fx(3.2)}" height="${fy(9.2)}" rx="4" class="fp-furn"/>
+          <rect x="${fx(5.6)}" y="${fy(27.0)}" width="${fx(2.6)}" height="${fy(4.6)}" rx="2" class="fp-furn-dark"/>
+          <rect x="${fx(9.6)}" y="${fy(25.8)}" width="${fx(2.6)}" height="${fy(2.6)}" rx="4" class="fp-furn"/>
+          <rect x="${fx(9.6)}" y="${fy(29.8)}" width="${fx(2.6)}" height="${fy(2.6)}" rx="4" class="fp-furn"/>
+          <rect x="${fx(18.2)}" y="${fy(27.0)}" width="${fx(1.6)}" height="${fy(8.8)}" class="fp-furn-dark"/>
+          <text x="${fx(17.1)}" y="${fy(31.6)}" transform="rotate(-90 ${fx(17.1)} ${fy(31.6)})" class="fp-sublabel">${lbl('TV 墙', 'Media', 'TV 墙')}</text>
+          <rect x="${fx(1.4)}" y="${fy(37.2)}" width="${fx(3.8)}" height="${fy(2.4)}" rx="4" class="fp-furn"/>
+          <rect x="${fx(6.2)}" y="${fy(37.2)}" width="${fx(3.8)}" height="${fy(2.4)}" rx="4" class="fp-furn"/>
+        </g>
+      ` : '';
+      const walls = `
+        ${line(0, 0, 20, 0, 'fp-wall-ext')}
+        ${line(0, 0, 0, 36, 'fp-wall-ext')}
+        ${line(0, 36, 11.5, 36, 'fp-wall-ext')}
+        ${line(11.5, 36, 11.5, 42, 'fp-wall-ext')}
+        ${line(11.5, 42, 20, 42, 'fp-wall-ext')}
+        ${line(20, 0, 20, 42, 'fp-wall-party')}
+        ${line(0, 36, 0, 42, 'fp-wall-int')}
+        <line x1="${fx(0)}" y1="${fy(42)}" x2="${fx(11.5)}" y2="${fy(42)}" stroke="var(--muted)" stroke-width="2.5" stroke-dasharray="6,3"/>
+        ${line(13, 0, 13, 7, 'fp-wall-int')}
+        ${line(13, 7, 20, 7, 'fp-wall-int')}
+        ${line(17.5, 7, 17.5, 11, 'fp-wall-int')}
+        ${line(13.5, 11, 20, 11, 'fp-wall-int')}
+        ${line(13.5, 11, 13.5, 16.5, 'fp-wall-int')}
+        ${line(13.5, 16.5, 20, 16.5, 'fp-wall-int')}
+        ${line(14, 21.5, 14, 26.5, 'fp-wall-int')}
+        ${line(14, 26.5, 20, 26.5, 'fp-wall-int')}
+        ${stairBlock(14, 17, 6, 9.5, 'DN / UP')}
+        ${win(3.8, 0, 8.2, 0)}
+        ${win(14.0, 0, 16.4, 0)}
+        ${win(0, 24.5, 0, 33.8)}
+        ${win(2.2, 36, 9.6, 36)}
+        ${win(14.5, 42, 17.8, 42)}
+        ${door(11.5, 37.2, 11.5, 40.0, 14.3, 37.2, 0)}
+        ${door(13.8, 7, 16.2, 7, 13.8, 4.6, 0)}
+        ${door(14.2, 11, 16.6, 11, 14.2, 13.4, 1)}
+        ${door(17.5, 7.8, 17.5, 10.2, 15.1, 7.8, 1)}
+      `;
+      const labels = `
+        ${txt(7.4, 7.6, lbl('Kitchen 厨房', 'Kitchen', '厨房'))}
+        ${opts.dims ? txt(7.4, 9.2, '~13\' × 13.5\'', 'fp-dim') : ''}
+        ${txt(16.5, 4.8, lbl('洗衣房', 'Laundry', '洗衣房'))}
+        ${txt(16.6, 13.8, lbl('0.5 卫', 'Powder', '客用半卫'))}
+        ${txt(7.4, 17.4, lbl('Dining 餐厅', 'Dining', '餐厅'))}
+        ${opts.dims ? txt(7.4, 21.0, '~13.5\' × 9\'', 'fp-dim') : ''}
+        ${txt(7.4, 29.4, lbl('Living 客厅', 'Living Room', '客厅'))}
+        ${opts.dims ? txt(7.4, 33.2, '~15\' × 13.5\'', 'fp-dim') : ''}
+        ${txt(15.8, 39.2, lbl('采光角', 'Alcove', '采光角'))}
+        ${txt(5.8, 40.6, lbl('Balcony 阳台', 'Balcony', '凹式阳台'))}
+      `;
+      return `<svg viewBox="-44 -34 328 636">${commonEnvelopeChrome(opts.light, 2)}${rooms}${furn}${walls}${labels}</svg>`;
+    }
+
+    function buildFloor3SVG(opts) {
+      const rooms = `
+        <rect data-room="f3-primary" x="${fx(0)}" y="${fy(0)}" width="${fx(12.5)}" height="${fy(14)}" fill="#3b82f6" fill-opacity="0.16" class="fp-room"/>
+        <rect data-room="f3-wic" x="${fx(0)}" y="${fy(14)}" width="${fx(10.5)}" height="${fy(4)}" fill="#a855f7" fill-opacity="0.14" class="fp-room"/>
+        <rect data-room="f3-pbath" x="${fx(12.5)}" y="${fy(0)}" width="${fx(7.5)}" height="${fy(11)}" fill="#06b6d4" fill-opacity="0.18" class="fp-room"/>
+        <polygon data-room="f3-hall" points="${fx(12.5)},${fy(11)} ${fx(20)},${fy(11)} ${fx(20)},${fy(16.5)} ${fx(14)},${fy(16.5)} ${fx(14)},${fy(29)} ${fx(10.5)},${fy(29)} ${fx(10.5)},${fy(14)} ${fx(12.5)},${fy(14)}" fill="#f59e0b" fill-opacity="0.11" class="fp-room"/>
+        <rect data-room="f3-stairs" x="${fx(14)}" y="${fy(16.5)}" width="${fx(6)}" height="${fy(10)}" fill="#94a3b8" fill-opacity="0.2" class="fp-room"/>
+        <rect data-room="f3-bed3" x="${fx(0)}" y="${fy(18)}" width="${fx(10.5)}" height="${fy(11)}" fill="#6366f1" fill-opacity="0.15" class="fp-room"/>
+        <rect data-room="f3-jnj-vanity" x="${fx(0)}" y="${fy(29)}" width="${fx(8)}" height="${fy(5.5)}" fill="#14b8a6" fill-opacity="0.16" class="fp-room"/>
+        <rect data-room="f3-jnj-wet" x="${fx(0)}" y="${fy(34.5)}" width="${fx(8)}" height="${fy(7.5)}" fill="#06b6d4" fill-opacity="0.2" class="fp-room"/>
+        <rect data-room="f3-bed2" x="${fx(8)}" y="${fy(29)}" width="${fx(12)}" height="${fy(13)}" fill="#3b82f6" fill-opacity="0.14" class="fp-room"/>
+      `;
+      const furn = opts.furn ? `
+        <g pointer-events="none">
+          <rect x="${fx(0.4)}" y="${fy(3.2)}" width="${fx(7.0)}" height="${fy(6.4)}" rx="3" class="fp-furn"/>
+          <rect x="${fx(0.4)}" y="${fy(3.2)}" width="${fx(1.3)}" height="${fy(6.4)}" class="fp-furn-dark"/>
+          <rect x="${fx(0.4)}" y="${fy(1.4)}" width="${fx(1.6)}" height="${fy(1.4)}" class="fp-furn"/>
+          <rect x="${fx(0.4)}" y="${fy(10.0)}" width="${fx(1.6)}" height="${fy(1.4)}" class="fp-furn"/>
+          <rect x="${fx(12.7)}" y="${fy(0.3)}" width="${fx(4.3)}" height="${fy(4.2)}" class="fp-furn-dark"/>
+          <rect x="${fx(12.7)}" y="${fy(0.3)}" width="${fx(1.1)}" height="${fy(4.2)}" class="fp-furn"/>
+          <ellipse cx="${fx(18.6)}" cy="${fy(2.2)}" rx="7" ry="10" class="fp-furn"/>
+          <rect x="${fx(13.0)}" y="${fy(8.8)}" width="${fx(6.6)}" height="${fy(2.0)}" class="fp-furn-dark"/>
+          <ellipse cx="${fx(14.8)}" cy="${fy(9.8)}" rx="9" ry="5.5" class="fp-furn"/>
+          <ellipse cx="${fx(17.8)}" cy="${fy(9.8)}" rx="9" ry="5.5" class="fp-furn"/>
+          <rect x="${fx(14.5)}" y="${fy(14.2)}" width="${fx(3.2)}" height="${fy(2.0)}" class="fp-furn-dark"/>
+          <text x="${fx(16.1)}" y="${fy(15.6)}" class="fp-sublabel">${lbl('亚麻柜', 'Linen', '亚麻柜')}</text>
+          <rect x="${fx(2.0)}" y="${fy(18.4)}" width="${fx(5.4)}" height="${fy(6.6)}" rx="3" class="fp-furn"/>
+          <rect x="${fx(2.0)}" y="${fy(18.4)}" width="${fx(5.4)}" height="${fy(1.2)}" class="fp-furn-dark"/>
+          <rect x="${fx(8.7)}" y="${fy(18.3)}" width="${fx(1.6)}" height="${fy(6.0)}" class="fp-furn-dark"/>
+          <rect x="${fx(0.3)}" y="${fy(29.8)}" width="${fx(2.1)}" height="${fy(4.0)}" class="fp-furn-dark"/>
+          <ellipse cx="${fx(1.3)}" cy="${fy(31.8)}" rx="5.5" ry="9" class="fp-furn"/>
+          <rect x="${fx(0.3)}" y="${fy(38.8)}" width="${fx(7.4)}" height="${fy(2.9)}" rx="4" class="fp-furn-dark"/>
+          <rect x="${fx(0.8)}" y="${fy(39.3)}" width="${fx(6.4)}" height="${fy(1.9)}" rx="6" class="fp-furn"/>
+          <ellipse cx="${fx(1.7)}" cy="${fy(36.6)}" rx="10" ry="7" class="fp-furn"/>
+          <rect x="${fx(8.4)}" y="${fy(35.2)}" width="${fx(6.0)}" height="${fy(4.4)}" rx="3" class="fp-furn"/>
+          <rect x="${fx(8.4)}" y="${fy(35.2)}" width="${fx(1.2)}" height="${fy(4.4)}" class="fp-furn-dark"/>
+          <rect x="${fx(8.4)}" y="${fy(29.3)}" width="${fx(2.8)}" height="${fy(1.6)}" class="fp-furn"/>
+          <rect x="${fx(17.6)}" y="${fy(30.5)}" width="${fx(2.2)}" height="${fy(8.5)}" class="fp-furn-dark"/>
+        </g>
+      ` : '';
+      const walls = `
+        ${line(0, 0, 20, 0, 'fp-wall-ext')}
+        ${line(0, 0, 0, 42, 'fp-wall-ext')}
+        ${line(0, 42, 20, 42, 'fp-wall-ext')}
+        ${line(20, 0, 20, 42, 'fp-wall-party')}
+        ${line(12.5, 0, 12.5, 14, 'fp-wall-int')}
+        ${line(17.2, 0, 17.2, 6.2, 'fp-wall-int')}
+        ${line(17.2, 6.2, 20, 6.2, 'fp-wall-int')}
+        ${line(12.5, 11, 20, 11, 'fp-wall-int')}
+        ${line(0, 14, 12.5, 14, 'fp-wall-int')}
+        ${line(10.5, 14, 10.5, 29, 'fp-wall-int')}
+        ${line(0, 18, 10.5, 18, 'fp-wall-int')}
+        ${line(0, 29, 20, 29, 'fp-wall-int')}
+        ${line(8, 29, 8, 42, 'fp-wall-int')}
+        ${line(0, 34.5, 8, 34.5, 'fp-wall-int')}
+        ${line(17.5, 29, 17.5, 42, 'fp-wall-int')}
+        ${line(14, 16.5, 20, 16.5, 'fp-wall-int')}
+        ${line(14, 16.5, 14, 26.5, 'fp-wall-int')}
+        ${line(14, 26.5, 20, 26.5, 'fp-wall-int')}
+        ${stairBlock(14, 16.5, 6, 10, 'DN ↓')}
+        ${win(3.5, 0, 9.8, 0)}
+        ${win(14.0, 0, 15.2, 0)}
+        ${win(18.0, 0, 19.2, 0)}
+        ${win(0, 22.0, 0, 27.2)}
+        ${win(0, 35.4, 0, 38.0)}
+        ${win(9.5, 42, 12.4, 42)}
+        ${win(13.6, 42, 16.5, 42)}
+        ${door(12.5, 4.8, 12.5, 7.2, 14.9, 4.8, 1)}
+        ${door(12.5, 11.2, 12.5, 13.6, 10.1, 11.2, 0)}
+        ${door(17.2, 4.2, 17.2, 6.0, 19.0, 4.2, 1)}
+        ${door(3.0, 14, 5.2, 14, 3.0, 11.8, 0)}
+        ${door(7.4, 14, 5.2, 14, 7.4, 11.8, 1)}
+        ${door(10.5, 25.5, 10.5, 28.0, 8.0, 25.5, 1)}
+        ${door(3.8, 29, 6.2, 29, 3.8, 31.4, 0)}
+        ${door(8, 30.6, 8, 33.0, 10.4, 30.6, 1)}
+        ${door(4.2, 34.5, 6.6, 34.5, 4.2, 36.9, 0)}
+        ${door(11.4, 29, 13.8, 29, 11.4, 31.4, 0)}
+        ${door(17.5, 39.2, 17.5, 41.4, 15.3, 39.2, 1)}
+      `;
+      const labels = `
+        ${txt(6.2, 7.2, lbl('Primary 主卧', 'Primary Bed', '主卧室'))}
+        ${opts.dims ? txt(6.2, 9.0, '~12.5\' × 14\'', 'fp-dim') : ''}
+        ${txt(5.2, 16.5, lbl('WIC 衣帽间', 'Walk-In Closet', '步入式衣帽间'))}
+        ${txt(16.0, 7.0, lbl('主卫', 'Primary Bath', '主卫'))}
+        ${txt(5.0, 23.2, lbl('Bedroom 3', 'Bedroom 3', '次卧 3'))}
+        ${opts.dims ? txt(5.0, 25.2, '~10.5\' × 11\'', 'fp-dim') : ''}
+        ${txt(4.6, 32.3, lbl('J&J 洗手台', 'J&J Vanity', 'J&J 干区'))}
+        ${txt(4.6, 37.8, lbl('浴缸/马桶', 'Tub / WC', '浴缸/马桶'))}
+        ${txt(13.4, 35.8, lbl('Bedroom 2', 'Bedroom 2', '次卧 2'))}
+        ${opts.dims ? txt(13.4, 37.6, '~12\' × 13\'', 'fp-dim') : ''}
+        ${txt(18.7, 35.0, lbl('衣橱', 'Closet', '衣橱'), 'fp-sublabel')}
+      `;
+      return `<svg viewBox="-44 -34 328 636">${commonEnvelopeChrome(opts.light, 3)}${rooms}${furn}${walls}${labels}</svg>`;
+    }
+
+    const FLOORS = [
+      {
+        id: 'f1',
+        title: { bi: '1F 地面层 · Ground Level', en: '1F · Ground Level', zh: '1F 地面层' },
+        sub: { bi: '居住 ~290 sq ft + 双车库 + 前院', en: '~290 sq ft Living + 2-Car Garage + Patio', zh: '居住 ~290 sq ft + 双车库 + 前院' },
+        render: buildFloor1SVG
+      },
+      {
+        id: 'f2',
+        title: { bi: '2F 主生活层 · Main Level', en: '2F · Main Living Level', zh: '2F 主生活层' },
+        sub: { bi: '居住 ~750 sq ft + 凹式阳台', en: '~750 sq ft Living + Covered Balcony', zh: '居住 ~750 sq ft + 带顶凹式阳台' },
+        render: buildFloor2SVG
+      },
+      {
+        id: 'f3',
+        title: { bi: '3F 卧室层 · Upper Level', en: '3F · Upper Bedroom Level', zh: '3F 卧室层' },
+        sub: { bi: '居住 ~741 sq ft · 3 卧 2 卫', en: '~741 sq ft Living · 3 Bed / 2 Bath', zh: '居住 ~741 sq ft · 3 卧 2 卫' },
+        render: buildFloor3SVG
+      }
+    ];
+
+    function renderInspector() {
+      const r = ROOM_DATA[state.selectedRoom];
+      const t = UI_TEXT[state.lang];
+      document.getElementById('inspHeading').textContent = t.inspHeading;
+      if (r) {
+        document.getElementById('inspBadge').textContent = r.floor[state.lang];
+        document.getElementById('inspectorBody').innerHTML = `
+          <div class="insp-room-name">${r.name[state.lang]}</div>
+          <div class="insp-room-meta">${r.dim} · ${r.area}</div>
+          <ul class="insp-list">
+            ${r.notes[state.lang].map(n => `<li>${n}</li>`).join('')}
+          </ul>
+        `;
+      }
+      const swatchStyle = {
+        window: 'background:var(--window);',
+        wall: 'background:var(--fg);',
+        party: 'background:rgba(220,38,38,0.2);border:1px dashed var(--party);',
+        dash: 'background:rgba(34,197,94,0.16);border:1px dashed var(--muted);height:10px;'
+      };
+      document.getElementById('legendBox').innerHTML = `
+        <div class="legend-title">${t.legendTitle}</div>
+        ${t.legendItems.map(([k, label]) => `
+          <div class="legend-row">
+            <span class="swatch" style="${swatchStyle[k]}"></span>
+            <span>${label}</span>
+          </div>
+        `).join('')}
+      `;
+    }
+
+    function render() {
+      const t = UI_TEXT[state.lang];
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.getElementById('badgeUnit').textContent = t.badgeUnit;
+      document.getElementById('headerSubtitle').textContent = t.subtitle;
+      document.getElementById('btnTheme').textContent = state.theme === 'light' ? t.themeDark : t.themeLight;
+      document.getElementById('btnPng').textContent = t.btnPng;
+      document.getElementById('btnSvg').textContent = t.btnSvg;
+      document.getElementById('btnPrint').textContent = t.btnPrint;
+      document.getElementById('lblFurn').textContent = t.lblFurn;
+      document.getElementById('lblDims').textContent = t.lblDims;
+      document.getElementById('lblLight').textContent = t.lblLight;
+      document.getElementById('disclaimerText').textContent = t.disclaimer;
+
+      document.querySelectorAll('.lang-btn').forEach(b => {
+        b.classList.toggle('active', b.getAttribute('data-lang') === state.lang);
+      });
+      document.querySelectorAll('.view-tab').forEach(b => {
+        const id = b.getAttribute('data-view');
+        b.textContent = t.tabs[id];
+        b.classList.toggle('active', id === state.view);
+      });
+
+      document.getElementById('kpiStrip').innerHTML = t.kpis.map(([k, v, sub]) => `
+        <div class="kpi">
+          <div class="kpi-label">${k}</div>
+          <div class="kpi-value">${v}</div>
+          <div class="kpi-sub">${sub}</div>
+        </div>
+      `).join('');
+
+      const container = document.getElementById('plansContainer');
+      const visible = state.view === 'all' ? FLOORS : FLOORS.filter(f => f.id === state.view);
+      container.className = state.view === 'all' ? 'plans-grid' : 'plans-grid single';
+
+      container.innerHTML = visible.map(f => `
+        <div class="floor-card">
+          <div class="floor-card-head">
+            <div>
+              <div class="floor-card-title">${f.title[state.lang]}</div>
+              <div class="floor-card-sub">${f.sub[state.lang]}</div>
+            </div>
+            ${state.view === 'all' ? `<button data-zoom="${f.id}" class="btn no-print">${t.zoomBtn}</button>` : ''}
+          </div>
+          <div class="floor-card-body">
+            ${f.render({ furn: state.furn, dims: state.dims, light: state.light })}
+          </div>
+        </div>
+      `).join('');
+
+      container.querySelectorAll('[data-room]').forEach(el => {
+        if (el.getAttribute('data-room') === state.selectedRoom) {
+          el.classList.add('fp-room-selected');
+        }
+        el.addEventListener('click', () => {
+          state.selectedRoom = el.getAttribute('data-room');
+          render();
+        });
+      });
+      container.querySelectorAll('[data-zoom]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.view = btn.getAttribute('data-zoom');
+          render();
+        });
+      });
+
+      renderInspector();
+    }
+
+    function buildCombinedSvgString() {
+      const svgs = [...document.querySelectorAll('#plansContainer svg')];
+      const visible = state.view === 'all' ? FLOORS : FLOORS.filter(f => f.id === state.view);
+      const cs = getComputedStyle(document.documentElement);
+      const getVar = name => cs.getPropertyValue(name).trim();
+      const vars = ['--bg', '--surface', '--surface-alt', '--border', '--fg', '--muted', '--primary', '--window', '--party']
+        .map(v => `${v}:${getVar(v)};`).join('');
+      const colW = 356;
+      const padX = 24;
+      const headH = 88;
+      const cardH = 668;
+      const footH = 44;
+      const totalW = padX * 2 + colW * svgs.length;
+      const totalH = headH + cardH + footH;
+      const t = UI_TEXT[state.lang];
+
+      const panels = svgs.map((svg, i) => {
+        const f = visible[i];
+        const x = padX + i * colW;
+        return `
+          <g transform="translate(${x}, ${headH})">
+            <rect x="6" y="0" width="${colW - 12}" height="${cardH}" rx="12" fill="var(--surface)" stroke="var(--border)" stroke-width="1.2"/>
+            <text x="${colW / 2}" y="26" fill="var(--fg)" font-size="14" font-weight="700" text-anchor="middle">${f.title[state.lang]}</text>
+            <text x="${colW / 2}" y="44" fill="var(--muted)" font-size="12" text-anchor="middle">${f.sub[state.lang]}</text>
+            <line x1="6" y1="54" x2="${colW - 6}" y2="54" stroke="var(--border)" stroke-width="1"/>
+            <g transform="translate(56, 86)">${svg.innerHTML}</g>
+          </g>
+        `;
+      }).join('');
+
+      const styles = `
+        .fp-wall-ext { stroke: var(--fg); stroke-width: 5.5; stroke-linecap: square; fill: none; }
+        .fp-wall-party { stroke: var(--fg); stroke-width: 7; stroke-linecap: square; fill: none; }
+        .fp-wall-int { stroke: var(--fg); stroke-width: 2.3; stroke-linecap: square; fill: none; }
+        .fp-window { stroke: var(--window); stroke-width: 5.5; fill: none; }
+        .fp-window-core { stroke: var(--surface); stroke-width: 1.8; fill: none; }
+        .fp-door-arc { stroke: var(--muted); stroke-width: 1.1; stroke-dasharray: 3,2.5; fill: none; }
+        .fp-door-leaf { stroke: var(--fg); stroke-width: 2; fill: none; }
+        .fp-furn { stroke: var(--muted); stroke-width: 1.1; fill: var(--surface); fill-opacity: 0.72; }
+        .fp-furn-dark { stroke: var(--muted); stroke-width: 1.2; fill: var(--muted); fill-opacity: 0.16; }
+        .fp-label { fill: var(--fg); font-size: 12px; font-weight: 700; text-anchor: middle; }
+        .fp-sublabel, .fp-dim { fill: var(--muted); font-size: 12px; text-anchor: middle; }
+        .fp-tag { fill: var(--muted); font-size: 12px; font-weight: 600; text-anchor: middle; }
+        .fp-stair-line { stroke: var(--muted); stroke-width: 1.1; }
+        .fp-light-glow { fill: var(--window); fill-opacity: 0.11; stroke: var(--window); stroke-width: 1.4; stroke-dasharray: 5,4; }
+        .fp-party-hatch { fill: var(--party); fill-opacity: 0.11; stroke: var(--party); stroke-width: 1.4; stroke-dasharray: 4,3; }
+      `;
+
+      return {
+        width: totalW,
+        height: totalH,
+        svg: `<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}" style="${vars}font-family:-apple-system,BlinkMacSystemFont,'Segoe UI','PingFang SC',sans-serif;">
+          <style>${styles}</style>
+          <rect width="100%" height="100%" fill="var(--bg)"/>
+          <text x="${totalW / 2}" y="36" fill="var(--fg)" font-size="20" font-weight="700" text-anchor="middle">316 N Fair Oaks Ave, Sunnyvale, CA 94085</text>
+          <text x="${totalW / 2}" y="60" fill="var(--muted)" font-size="13" text-anchor="middle">${t.subtitle}</text>
+          ${panels}
+          <text x="${totalW / 2}" y="${totalH - 16}" fill="var(--muted)" font-size="11" text-anchor="middle">Approximate schematic floor plan for visual reference only (1,781 sq ft listed living area). Buyer to verify.</text>
+        </svg>`
+      };
+    }
+
+    function downloadBlob(blob, filename) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = filename;
+      a.click();
+      setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+    }
+
+    document.querySelectorAll('.lang-btn').forEach(b => {
+      b.addEventListener('click', () => { state.lang = b.getAttribute('data-lang'); render(); });
+    });
+    document.querySelectorAll('.view-tab').forEach(b => {
+      b.addEventListener('click', () => { state.view = b.getAttribute('data-view'); render(); });
+    });
+    document.getElementById('btnTheme').addEventListener('click', () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      render();
+    });
+    document.getElementById('toggleFurn').addEventListener('change', e => { state.furn = e.target.checked; render(); });
+    document.getElementById('toggleDims').addEventListener('change', e => { state.dims = e.target.checked; render(); });
+    document.getElementById('toggleLight').addEventListener('change', e => { state.light = e.target.checked; render(); });
+    document.getElementById('btnPrint').addEventListener('click', () => window.print());
+
+    document.getElementById('btnSvg').addEventListener('click', () => {
+      const { svg } = buildCombinedSvgString();
+      downloadBlob(new Blob([svg], { type: 'image/svg+xml;charset=utf-8' }), `316-N-Fair-Oaks-Floorplan-${state.view}.svg`);
+    });
+
+    document.getElementById('btnPng').addEventListener('click', () => {
+      const { svg, width, height } = buildCombinedSvgString();
+      const img = new Image();
+      const blob = new Blob([svg], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      img.onload = () => {
+        const scale = 2;
+        const canvas = document.createElement('canvas');
+        canvas.width = width * scale;
+        canvas.height = height * scale;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+        ctx.drawImage(img, 0, 0);
+        URL.revokeObjectURL(url);
+        canvas.toBlob(pngBlob => {
+          if (pngBlob) downloadBlob(pngBlob, `316-N-Fair-Oaks-Floorplan-${state.view}.png`);
+        }, 'image/png');
+      };
+      img.src = url;
+    });
+
+    render();
+  </script>
+</body>
+</html>
